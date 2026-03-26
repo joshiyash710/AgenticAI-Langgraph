@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpark Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="flowing-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar transparent-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph-fill ph-sparkle"></i>
+                    <span>MindSpark</span>
+                </div>
+                <button id="new-chat-btn" class="nav-icon-btn" title="New Chat">
+                    <i class="ph ph-plus"></i> <span class="nav-label">New Chat</span>
+                </button>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">Recent Chats</div>
+                <div id="thread-list" class="thread-list">
+                    <!-- Threads load here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- AI Assistant Animation Core -->
+            <div class="animation-container">
+                <div class="ai-assistant-core" id="ai-core">
+                    <div class="core-ring"></div>
+                    <div class="core-center"></div>
+                </div>
+            </div>
+
+            <div class="hero-section" id="hero-section">
+                <h1 class="hero-title">Hey! User<br><span>What can I help with?</span></h1>
+                
+                <div class="suggestions-row">
+                    <div class="suggestion-card" onclick="document.getElementById('chat-input').value='Search the web for the latest AI news'; document.getElementById('chat-input').dispatchEvent(new Event('input')); document.getElementById('chat-input').focus();">
+                        <span class="badge badge-light">Web Search</span>
+                        <p>Find the latest info online</p>
+                    </div>
+                    <div class="suggestion-card" onclick="document.getElementById('chat-input').value='What is the stock price of AAPL?'; document.getElementById('chat-input').dispatchEvent(new Event('input')); document.getElementById('chat-input').focus();">
+                        <span class="badge badge-cyan">Stock Price</span>
+                        <p>Check market data updates</p>
+                    </div>
+                    <div class="suggestion-card" onclick="document.getElementById('chat-input').value='Calculate 452 multiplied by 13'; document.getElementById('chat-input').dispatchEvent(new Event('input')); document.getElementById('chat-input').focus();">
+                        <span class="badge badge-greenish">Calculator</span>
+                        <p>Solve complex math queries</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat interface -->
+            <div class="chat-wrapper">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages appear here -->
+                </div>
+
+                <!-- Auto-Scaling Input Box Container matching the reference -->
+                <div class="input-panel transparent-panel">
+                    <textarea id="chat-input" class="chat-input-field" placeholder="Ask me anything......" rows="1"></textarea>
+                    
+                    <div class="input-footer">
+                        <label class="attach-btn">
+                            <i class="ph ph-paperclip"></i>
+                            <span>Attach file</span>
+                            <input type="file" id="pdf-upload" accept=".pdf" style="display: none;">
+                        </label>
+                        <button id="send-btn" class="send-btn"><i class="ph ph-paper-plane-right"></i></button>
+                    </div>
+                    <div id="upload-status" class="tool-status"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
